@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toronto Traffic Lab</title>
+<meta name="claude:search" content="An interactive map of Toronto's streets, subways, streetcars and bike lanes built from the City's open data. Animate a weekday of TTC service, find congestion choke points and collision hotspots, and test changes such as adding bike lanes or bus lanes in a traffic simulator that reports delay, safety and transit impacts. Similar to a transportation planning dashboard or traffic model sandbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <header>
+      <h1>Toronto Traffic Lab</h1>
+      <p class="sub">Streets, transit, cycling and collisions from the City of Toronto’s open data, with a traffic model you can change.</p>
+      <nav id="tabs" role="tablist">
+        <a href="#network" role="tab">Network</a>
+        <a href="#day" role="tab">Day</a>
+        <a href="#choke" role="tab">Choke points</a>
+        <a href="#safety" role="tab">Safety</a>
+        <a href="#simulate" role="tab">Simulate</a>
+      </nav>
+    </header>
+    <div id="loading">
+      <p id="load-msg">Loading open data…</p>
+      <div class="bar"><i id="load-bar"></i></div>
+    </div>
+    <section id="tab-network" class="tab"></section>
+    <section id="tab-day" class="tab"></section>
+    <section id="tab-choke" class="tab"></section>
+    <section id="tab-safety" class="tab"></section>
+    <section id="tab-simulate" class="tab"></section>
+    <footer>
+      Data: City of Toronto Open Data (TTC GTFS, Cycling Network, Traffic Volumes at Intersections, KSI Collisions, Toronto Centreline, Traffic Signals). Model results are estimates; see the Simulate tab for how they are made.
+    </footer>
+  </aside>
+  <main id="mapwrap">
+    <div id="map"></div>
+    <div id="legend"></div>
+    <div id="timebar">
+      <button id="play" aria-label="Play">▶</button>
+      <output id="clock">08:00</output>
+      <input id="time" type="range" min="18000" max="90000" step="60" value="28800" aria-label="Time of day">
+      <select id="speed" aria-label="Playback speed">
+        <option value="60">1 min/s</option>
+        <option value="300" selected>5 min/s</option>
+        <option value="900">15 min/s</option>
+      </select>
+    </div>
+    <div id="tip" hidden></div>
+  </main>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

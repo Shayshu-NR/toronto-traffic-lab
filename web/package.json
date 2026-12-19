@@ -1,0 +1,28 @@
+{
+  "name": "toronto-traffic-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "data:fetch": "python3 ../pipeline/fetch.py",
+    "data:build": "python3 ../pipeline/build.py",
+    "calibrate": "tsx scripts/calibrate.ts",
+    "data": "npm run data:fetch && npm run data:build && npm run calibrate",
+    "smoke": "tsx scripts/smoke.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@deck.gl/aggregation-layers": "^9.4.2",
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/geo-layers": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
